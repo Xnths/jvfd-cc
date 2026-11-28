@@ -15,6 +15,10 @@ check "llms.txt"             /llms.txt                      200
 check "llms-full.txt"        /llms-full.txt                 200
 check "markdown twin"        /avaliacao-neuropsicologica.md 200
 check "avaliação condition"  /avaliacao-neuropsicologica/tdah 200
+check "avaliação audience"   /avaliacao-neuropsicologica/tdah-adulto 200
+check "reembolso guide"      /reembolso/bradesco-saude      200
+check "reembolso twin"       /reembolso/bradesco-saude.md   200
+check "merged question"      /perguntas/o-que-e-avaliacao-neuropsicologica 308
 check "unknown condition"    /avaliacao-neuropsicologica/xyz 404
 check "glossary"             /glossario                     200
 check "questions"            /perguntas                     200

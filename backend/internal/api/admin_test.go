@@ -646,7 +646,7 @@ func TestGlossaryAndRoutes(t *testing.T) {
 	if c := e.do("POST", "/api/v1/admin/glossary/"+made.ID+"/unpublish", "", tok).Code; c != 204 {
 		t.Fatalf("unpublish: %d", c)
 	}
-	if strings.Contains(e.do("GET", "/api/v1/public/routes", "", "").Body.String(), "reforco-positivo") {
+	if strings.Contains(e.do("GET", "/api/v1/public/routes", "", "").Body.String(), `"/glossario/reforco-positivo"`) {
 		t.Fatal("unpublished term still in routes")
 	}
 }

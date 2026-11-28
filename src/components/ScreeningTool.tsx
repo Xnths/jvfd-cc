@@ -1,11 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { FREQUENCY, type Screening } from "@/content/screening";
+import { WhatsappCtaButton } from "@/components/WhatsappCta";
+
+const NEXT_MESSAGE = "Olá! Gostaria de agendar uma primeira conversa. Vi o site e gostaria de saber mais.";
 
 /**
  * Self-report screening. Answers live in this component's state only: nothing is stored, sent or tracked
- * (`ph-no-capture` keeps PostHog autocapture away from the answers; no analytics event is fired here).
+ * (`ph-no-capture` keeps PostHog autocapture away from the answers). The only event is the next-step WhatsApp
+ * button (`schedule_click`, source `tool_result_cta`): its message and beacon never carry the score or the answers.
  */
 export function ScreeningTool({ tool }: { tool: Screening }) {
     const [answers, setAnswers] = useState<(number | null)[]>(() => tool.items.map(() => null));
@@ -75,6 +80,14 @@ export function ScreeningTool({ tool }: { tool: Screening }) {
                         <p className="mt-3 text-slate-700">{band.note}</p>
                     </div>
                     <p className="text-sm text-slate-600">Este questionário é uma triagem e não faz diagnóstico. Só um profissional de saúde mental pode avaliar o que está acontecendo com você. O resultado não foi guardado nem enviado a ninguém.</p>
+                    <div className="rounded-2xl border border-teal-200 bg-teal-50 p-5 md:p-6">
+                        <h2 className="font-serif text-xl font-semibold text-slate-900 mb-2">Quer conversar sobre como tem se sentido?</h2>
+                        <p className="mb-4 text-slate-700">
+                            João Vitor Fernandes (CRP 06/157908) atende adultos em{" "}
+                            <Link href="/psicoterapia" className="font-semibold text-teal-800 underline">psicoterapia</Link>, online ou presencial na Vila Madalena (SP). A mensagem abaixo não inclui o seu resultado.
+                        </p>
+                        <WhatsappCtaButton message={NEXT_MESSAGE} source="tool_result_cta" textKey="tools.next.button" text="Agendar uma primeira conversa" btnClass="bg-teal-700 hover:bg-teal-800 text-white focus-visible:ring-teal-500" size="responsive" />
+                    </div>
                     <button type="button" onClick={reset} className="min-h-11 rounded-md border border-slate-300 px-5 py-2.5 text-base sm:text-sm font-medium hover:bg-slate-50">Refazer</button>
                 </div>
             )}

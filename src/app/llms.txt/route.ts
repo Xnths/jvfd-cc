@@ -1,13 +1,13 @@
 import { SITE_URL, contact, person, services } from '@/content/clinic'
 import { tutoring } from '@/content/tutoring'
 import { conditionPath, conditions } from '@/content/avaliacoes'
+import { REEMBOLSO_PATH, operadoraPath, operadoras } from '@/content/reembolso'
 import { getPublishedPosts, getRoutes, getTreatments } from '@/lib/queries'
 import { publicCacheHeaders } from '@/lib/http'
 
 export const dynamic = 'force-dynamic'
 
 const QUICK_ANSWERS = [
-    '/perguntas/o-que-e-avaliacao-neuropsicologica',
     '/perguntas/quanto-tempo-dura-a-avaliacao-neuropsicologica',
     '/perguntas/quem-pode-fazer-avaliacao-neuropsicologica',
     '/perguntas/onde-fazer-avaliacao-neuropsicologica-na-vila-madalena',
@@ -51,6 +51,11 @@ ${treatmentLinks.join('\n')}
 ## Avaliação neuropsicológica por quadro
 
 ${conditions.map((c) => `- [Avaliação neuropsicológica para ${c.h1}](${SITE_URL}${conditionPath(c.slug)}.md): ${c.card.description}`).join('\n')}
+
+## Reembolso no plano de saúde
+
+- [Reembolso de psicólogo: guias por operadora](${SITE_URL}${REEMBOLSO_PATH}.md): atendimento particular com recibo; passo a passo para qualquer plano.
+${operadoras.map((o) => `- [Reembolso ${o.prep}](${SITE_URL}${operadoraPath(o.slug)}.md): ${o.metaDescription}`).join('\n')}
 
 ## Aulas particulares
 

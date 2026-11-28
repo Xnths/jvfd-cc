@@ -30,7 +30,15 @@ func TestSeededKnowledgeBase(t *testing.T) {
 	}
 	// Every internal link must point at something that exists, or crawlers hit a 404.
 	known := map[string]bool{}
-	for _, p := range []string{"/avaliacao-neuropsicologica", "/psicoterapia", "/plantao", "/lgbtqia", "/autoconhecimento", "/presencial"} {
+	static := []string{"/avaliacao-neuropsicologica", "/psicoterapia", "/plantao", "/lgbtqia", "/autoconhecimento", "/presencial", "/terapia-de-casal", "/reembolso"}
+	// Static Next.js pages (src/content/avaliacoes.ts, src/content/reembolso.ts).
+	for _, c := range []string{"tdah", "tdah-adulto", "autismo-tea", "autismo-adulto", "transtornos-de-aprendizagem", "memoria-e-demencias", "saude-mental", "condicoes-neurologicas", "infantil"} {
+		static = append(static, "/avaliacao-neuropsicologica/"+c)
+	}
+	for _, o := range []string{"bradesco-saude", "sulamerica", "amil", "porto-saude"} {
+		static = append(static, "/reembolso/"+o)
+	}
+	for _, p := range static {
 		known[p] = true
 	}
 	var links []string
@@ -78,6 +86,13 @@ func TestSeededKnowledgeBase(t *testing.T) {
 		var answer json.RawMessage
 		if err := rows.Scan(&slug, &question, &answer, &status); err != nil {
 			t.Fatal(err)
+		}
+		// Merged into the service page by 0022 (308 in next.config.mjs): unpublished on purpose, never linked.
+		if slug == "o-que-e-avaliacao-neuropsicologica" {
+			if status == "published" {
+				t.Errorf("question %s should be unpublished (merged into /avaliacao-neuropsicologica)", slug)
+			}
+			continue
 		}
 		questions++
 		known["/perguntas/"+slug] = true

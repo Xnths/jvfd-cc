@@ -14,6 +14,8 @@ import { tutoring } from "@/content/tutoring";
 import { serviceLandings, faqDisplay } from "@/content/service-landings";
 import { AVALIACAO_PATH, AVALIACAO_WHATSAPP_MESSAGE, SUBPAGE, conditionPath, conditions, type Condition } from "@/content/avaliacoes";
 import { credentials } from "@/content/credentials";
+import { kbService, type KbService } from "@/content/kb-seo";
+import { CONTRACT_CHECKS, FROM_JOAO, GENERIC_STEPS, LAW_BLOCK, REEMBOLSO_CHECKED, REEMBOLSO_FAQ, REEMBOLSO_PATH, REEMBOLSO_WHATSAPP_MESSAGE, operadoraPath, operadoras, type Operadora } from "@/content/reembolso";
 import type { AnsweredQuestion, GlossaryItem, GlossaryTerm, PostDoc, ProfileDoc, TreatmentDoc } from "@/lib/queries";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -165,6 +167,11 @@ ${t.subtitle ? `**${t.subtitle}**\n\n` : ""}${before}${lexicalToMarkdown(t.conte
 ${bookingFooter({ whatsapp: t.service?.whatsappMessage, presencialOnly: PRESENCIAL_ONLY.has(t.slug) })}`;
 }
 
+function kbNext(svc: KbService) {
+    const more = svc.more?.length ? ` Veja também: ${svc.more.map((m) => `[${m.label}](${absoluteUrl(m.href)})`).join(", ")}.` : "";
+    return `## Próximo passo\n\nSaiba mais sobre [${svc.anchor}](${absoluteUrl(svc.href)}).${more} ${svc.text}\n`;
+}
+
 const INFORMATIVE = "Texto informativo, sem caráter de atendimento. Em crise, ligue 188 (CVV) ou 192 (SAMU).";
 
 export function glossaryIndexMarkdown(terms: GlossaryItem[]) {
@@ -181,6 +188,7 @@ ${t.altNames.length ? `Também chamado de: ${t.altNames.join(", ")}\n\n` : ""}**
 
 ${lexicalToMarkdown(t.body)}
 ${sources.length ? `\n## Referências\n\n${sources.map((s) => `- ${s}`).join("\n")}\n` : ""}
+${kbNext(kbService("glossario", t.slug))}
 ${INFORMATIVE}`;
 }
 
@@ -188,6 +196,7 @@ export function questionMarkdown(q: AnsweredQuestion) {
     return `${header(q.question, `/perguntas/${q.slug}`, q.publishedAt ?? undefined)}
 ${lexicalToMarkdown(q.answer)}
 
+${kbNext(kbService("perguntas", q.slug ?? "", q.topic))}
 ${INFORMATIVE}`;
 }
 
@@ -323,4 +332,55 @@ ${c.references.map((r, i) => `${i + 1}. ${r.text}${r.doi ? ` https://doi.org/${r
 ${SUBPAGE.bring.items.map((x) => `- ${x}`).join("\n")}
 
 ${bookingFooter({ whatsapp: AVALIACAO_WHATSAPP_MESSAGE, presencialOnly: true })}`;
+}
+
+export function reembolsoIndexMarkdown() {
+    return `${header("Reembolso de psicólogo no plano de saúde", REEMBOLSO_PATH)}
+O atendimento com ${person.name} (CRP ${person.crp}) é particular, sem convênio, com recibo para pedir reembolso ao plano de saúde.
+
+## Guias por operadora
+
+${operadoras.map((o) => `- [Reembolso ${o.prep}](${absoluteUrl(operadoraPath(o.slug))}.md): ${o.metaDescription}`).join("\n")}
+
+## Passo a passo para qualquer plano
+
+${GENERIC_STEPS.map((s, i) => `${i + 1}. **${s.title}.** ${s.text}`).join("\n")}
+
+Este site não tem vínculo com nenhuma operadora. As regras variam por contrato.`;
+}
+
+export function reembolsoMarkdown(o: Operadora) {
+    const sources = [...o.sources, ...LAW_BLOCK.sources];
+    return `${header(`Como pedir reembolso de psicólogo ${o.prep}`, operadoraPath(o.slug))}
+${o.lead}
+
+Este site não tem vínculo com a ${o.name}. As regras variam por contrato: confirme com a operadora. Páginas oficiais consultadas em ${REEMBOLSO_CHECKED}.
+
+## Passo a passo
+
+${o.steps.map((s, i) => `${i + 1}. **${s.title}.** ${s.text}`).join("\n")}
+${o.documents ? `\n## Documentos que a ${o.name} lista para terapias\n\n${o.documents.map((d) => `- ${d}`).join("\n")}\n` : ""}${o.deadlines ? `\n## Prazos\n\n${o.deadlines.map((d) => `- ${d}`).join("\n")}\n` : ""}${o.notes ? `\n${o.notes.map((n) => `> ${n}`).join("\n>\n")}\n> Canal oficial: ${o.officialUrl}\n` : ""}
+## O que conferir no seu contrato
+
+${CONTRACT_CHECKS.map((c) => `- **${c.title}:** ${c.text}`).join("\n")}
+
+## O que você recebe de João
+
+${FROM_JOAO.map((f) => `- ${f}`).join("\n")}
+
+Veja: [psicoterapia](${absoluteUrl("/psicoterapia")}) e [avaliação neuropsicológica](${absoluteUrl("/avaliacao-neuropsicologica")}).
+
+## ${LAW_BLOCK.title}
+
+${LAW_BLOCK.paragraphs.join("\n\n")}
+
+## Perguntas frequentes
+
+${REEMBOLSO_FAQ.map((f) => `### ${f.question}\n\n${f.answer}`).join("\n\n")}
+
+## Fontes
+
+${sources.map((s, i) => `${i + 1}. ${s.text} ${s.url}`).join("\n")}
+
+WhatsApp: ${whatsappLink(REEMBOLSO_WHATSAPP_MESSAGE)}`;
 }

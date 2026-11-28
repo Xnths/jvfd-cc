@@ -17,6 +17,9 @@ const nextConfig = {
             { source: '/login', destination: '/blog', permanent: true },
             { source: '/registro', destination: '/blog', permanent: true },
             { source: '/conta', destination: '/blog', permanent: true },
+            // Merged into the service page (2026-11-28): the three "avaliação neuropsicológica" pages split the ranking.
+            { source: '/perguntas/o-que-e-avaliacao-neuropsicologica', destination: '/avaliacao-neuropsicologica', permanent: true },
+            { source: '/perguntas/o-que-e-avaliacao-neuropsicologica.md', destination: '/avaliacao-neuropsicologica.md', permanent: true },
         ]
     },
     async rewrites() {

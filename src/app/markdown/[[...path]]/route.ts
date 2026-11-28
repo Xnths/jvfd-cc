@@ -11,6 +11,7 @@ import {
     getTreatmentBySlug,
 } from '@/lib/queries'
 import { getCondition } from '@/content/avaliacoes'
+import { getOperadora } from '@/content/reembolso'
 import {
     blogIndexMarkdown,
     conditionMarkdown,
@@ -21,6 +22,8 @@ import {
     presencialMarkdown,
     profileDocMarkdown,
     profilesIndexMarkdown,
+    reembolsoIndexMarkdown,
+    reembolsoMarkdown,
     questionMarkdown,
     questionsIndexMarkdown,
     treatmentMarkdown,
@@ -43,6 +46,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ path?: 
     else if (`/${key}` === tutoring.path) body = tutoringMarkdown()
     else if (key === 'glossario') body = glossaryIndexMarkdown(await getGlossary().catch(() => []))
     else if (key === 'perguntas') body = questionsIndexMarkdown(await getAnsweredQuestions().catch(() => []))
+    else if (key === 'reembolso') body = reembolsoIndexMarkdown()
     else if (key === 'sobre') body = profilesIndexMarkdown(await getProfiles().catch(() => []))
     else if (path[0] === 'blog' && path.length === 2) {
         const post = await getPostBySlug(path[1]).catch(() => null)
@@ -56,6 +60,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ path?: 
     } else if (path[0] === 'sobre' && path.length === 2) {
         const profile = await getProfileBySlug(path[1]).catch(() => null)
         if (profile) body = profileDocMarkdown(profile)
+    } else if (path[0] === 'reembolso' && path.length === 2) {
+        const o = getOperadora(path[1])
+        if (o) body = reembolsoMarkdown(o)
     } else if (path[0] === 'avaliacao-neuropsicologica' && path.length === 2) {
         const condition = getCondition(path[1])
         if (condition) body = conditionMarkdown(condition)

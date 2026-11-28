@@ -21,7 +21,10 @@ export type Condition = {
     /** Completes the H1: "Avaliação neuropsicológica para {h1}". */
     h1: string;
     /** Name of the condition for JSON-LD (MedicalCondition). */
-    conditionName: string;
+    /** Name of the condition for JSON-LD (MedicalCondition); audience pages (infantil) have none. */
+    conditionName?: string;
+    /** Landing palette (default green). */
+    theme?: LandingTheme;
     metaTitle: string;
     metaDescription: string;
     lead: string;
@@ -42,6 +45,7 @@ export type Condition = {
 };
 
 import { AVALIACAO_PATH } from "./avaliacao-cta";
+import type { LandingTheme } from "@/lib/service-themes";
 export { AVALIACAO_PATH, AVALIACAO_WHATSAPP_MESSAGE, AVALIACAO_ANALYTICS_KEY } from "./avaliacao-cta";
 
 const DSM5TR: ConditionReference = {
@@ -117,6 +121,7 @@ export const conditions: Condition[] = [
             "Para pensar em TDAH, os sinais precisam aparecer em mais de um lugar, como em casa, na escola ou no trabalho. Eles também precisam trazer prejuízo real. Uma distração de vez em quando não basta: o que conta é um jeito de agir que se repete há anos.",
         ],
         whatIsRefs: [1, 2],
+        whatIsLink: { href: "/avaliacao-neuropsicologica/tdah-adulto", text: "É adulto e desconfia de TDAH? Veja a página sobre TDAH em adultos" },
         signs: [
             "Perde o fio da tarefa no meio e passa para outra coisa.",
             "Esquece compromissos, prazos e objetos, como chaves, celular ou material escolar.",
@@ -185,6 +190,7 @@ export const conditions: Condition[] = [
             "Os sinais começam cedo, mas às vezes só ficam claros quando a vida social pede mais, na escola ou no trabalho. O DSM-5-TR descreve três níveis de suporte, conforme a ajuda de que a pessoa precisa. Aqui usamos \"pessoa autista\" ou \"pessoa com TEA\".",
         ],
         whatIsRefs: [1, 2],
+        whatIsLink: { href: "/avaliacao-neuropsicologica/autismo-adulto", text: "Investigando na vida adulta? Veja a página sobre autismo em adultos" },
         signs: [
             "Tem dificuldade para começar uma conversa ou mantê-la quando o assunto não é do seu interesse.",
             "Entende frases ao pé da letra e estranha ironias ou expressões de duplo sentido.",
@@ -314,8 +320,8 @@ export const conditions: Condition[] = [
         card: { title: "Memória, comprometimento cognitivo leve e demências", description: "Esquecimentos que preocupam você ou sua família e mudanças na memória com a idade." },
         h1: "queixas de memória e demências",
         conditionName: "Comprometimento cognitivo leve e demência",
-        metaTitle: "Avaliação neuropsicológica de memória e demências | SP",
-        metaDescription: "Avaliação neuropsicológica para queixas de memória, comprometimento cognitivo leve e demências, presencial na Vila Madalena (SP), para adultos e idosos.",
+        metaTitle: "Avaliação neuropsicológica em idosos: memória e CCL | SP",
+        metaDescription: "Esquecimento normal da idade, declínio cognitivo leve ou demência? Avaliação neuropsicológica de memória para idosos e adultos, presencial na Vila Madalena (SP).",
         lead: "Para adultos e idosos com esquecimentos que preocupam a própria pessoa ou a família.",
         whatIs: [
             "Com a idade, é comum demorar mais para lembrar um nome ou aprender algo novo. Isso faz parte do envelhecimento e não tira a independência da pessoa.",
@@ -357,6 +363,10 @@ export const conditions: Condition[] = [
             {
                 question: "Um familiar precisa acompanhar?",
                 answer: "É recomendado. Um familiar ou pessoa próxima participa de parte da entrevista e conta como está a rotina. Os testes são feitos só com o paciente.",
+            },
+            {
+                question: "O que é comprometimento cognitivo leve (declínio cognitivo leve)?",
+                answer: "É uma queda de memória ou de outra função maior do que a esperada para a idade, que a pessoa ou a família percebe e que os testes confirmam, mas que ainda não tira a independência no dia a dia. Nem todo caso evolui para demência, e o acompanhamento é definido com o médico.",
             },
         ],
         references: [
@@ -494,6 +504,209 @@ export const conditions: Condition[] = [
             {
                 text: "Cicerone KD et al. Evidence-based cognitive rehabilitation: systematic review of the literature from 2009 through 2014. Arch Phys Med Rehabil. 2019;100(8):1515-1533.",
                 doi: "10.1016/j.apmr.2019.02.011",
+            },
+        ],
+    },
+    // Added 2026-11-28 (organic growth round): audience pages for searches that already reach the site.
+    {
+        slug: "infantil",
+        group: 0,
+        tags: ["Crianças", "Adolescentes"],
+        theme: "amber",
+        card: { title: "Crianças", description: "A escola ou o pediatra percebeu algo na atenção, na aprendizagem, na fala ou no comportamento." },
+        h1: "crianças e adolescentes",
+        metaTitle: "Avaliação neuropsicológica infantil em São Paulo | Vila Madalena",
+        metaDescription: "Avaliação neuropsicológica infantil presencial na Vila Madalena (SP): como são as sessões com a criança, o papel da família e da escola, laudo e devolutiva aos pais.",
+        lead: "Para famílias que receberam uma queixa da escola ou um pedido médico e querem entender como a criança aprende.",
+        whatIs: [
+            "A avaliação neuropsicológica infantil investiga atenção, memória, linguagem, raciocínio e funções executivas, sempre comparando a criança com outras da mesma idade. Ela parte de uma pergunta do médico ou da escola, como \"por que a leitura não avança?\" ou \"a distração vem de onde?\".",
+            "Crianças mudam rápido. Por isso a avaliação olha para o desenvolvimento como um todo: o que já era esperado para a idade, o que ainda está chegando e o que pede apoio agora. O resultado descreve pontos fortes, e não só dificuldades.",
+        ],
+        whatIsRefs: [1, 2],
+        signs: [
+            "A escola relata distração, agitação ou dificuldade para terminar as atividades.",
+            "A leitura, a escrita ou a matemática estão bem atrás das dos colegas, mesmo com apoio.",
+            "A fala ou a compreensão parecem diferentes das de outras crianças da mesma idade.",
+            "Há dificuldade para fazer amigos, para entender regras de convivência ou para lidar com mudanças na rotina.",
+            "O médico pediu a avaliação para ajudar em um diagnóstico ou para acompanhar o desenvolvimento.",
+        ],
+        investigatesIntro: "Os pais ou responsáveis participam da entrevista inicial e contam a história do desenvolvimento. Com a autorização da família, a escola também pode contribuir com informações sobre a criança em sala.",
+        investigates: [
+            { fn: "Atenção", text: "Se a criança mantém o foco, escolhe o que é importante e volta para a tarefa depois de uma distração." },
+            { fn: "Linguagem", text: "Vocabulário, compreensão de frases e de histórias, e consciência dos sons das palavras, que sustenta a leitura." },
+            { fn: "Memória", text: "Como aprende e guarda informações novas, faladas e visuais." },
+            { fn: "Funções executivas", text: "Planejar, esperar a vez, mudar de estratégia e controlar impulsos." },
+            { fn: "Habilidades escolares", text: "Leitura, escrita e cálculo, comparadas com o esperado para o ano escolar." },
+            { fn: "Comportamento e autonomia", text: "Como a criança se organiza em casa e na escola, com informações da família." },
+        ],
+        investigatesRefs: [2],
+        helps: [
+            "Ajuda a entender se a dificuldade está na atenção, na linguagem, na aprendizagem ou em outra área, o que orienta o médico no diagnóstico.",
+            "O laudo traz orientações práticas para a escola e para a família, como adaptações em sala e na rotina de estudos.",
+            "Na devolutiva, os pais conversam sobre os resultados e tiram dúvidas sobre os próximos passos.",
+            "Cria uma linha de base para comparar em reavaliações, quando o médico pedir.",
+        ],
+        helpsRefs: [2],
+        faq: [
+            {
+                question: "A partir de que idade a criança pode ser avaliada?",
+                answer: "Depende da pergunta do médico e do que a criança já consegue fazer. Envie o pedido médico pelo WhatsApp que João explica se a avaliação faz sentido para a idade do seu filho ou da sua filha.",
+            },
+            {
+                question: "Os pais ficam na sala durante os testes?",
+                answer: "Os pais participam das entrevistas e da devolutiva. Os testes são feitos só com a criança, para que o resultado mostre o que ela faz sozinha. Vocês ficam por perto e podem conversar com João antes e depois de cada sessão.",
+            },
+            {
+                question: "O que a criança precisa saber antes de vir?",
+                answer: "Que vai fazer atividades com um psicólogo, como jogos, perguntas e tarefas de papel, e que não é uma prova. Ela não precisa estudar nem se preparar. Venha com a criança descansada e alimentada.",
+            },
+            {
+                question: "A escola recebe o laudo?",
+                answer: "O laudo é entregue à família, que decide o que compartilhar. As orientações para a escola vêm em uma parte que pode ser levada à coordenação.",
+            },
+        ],
+        references: [
+            DSM5TR,
+            DONDERS,
+            {
+                text: "Peterson RL, Pennington BF. Developmental dyslexia. Lancet. 2012;379(9830):1997-2007.",
+                doi: "10.1016/S0140-6736(12)60198-6",
+            },
+        ],
+    },
+    {
+        slug: "tdah-adulto",
+        group: 0,
+        tags: ["Adultos"],
+        theme: "slate",
+        card: { title: "TDAH em adultos", description: "Prazos, organização e foco que pesam há anos no trabalho, nos estudos ou em casa." },
+        h1: "TDAH em adultos",
+        conditionName: "Transtorno de déficit de atenção e hiperatividade (TDAH) em adultos",
+        metaTitle: "Avaliação neuropsicológica para TDAH em adultos | SP",
+        metaDescription: "Desconfia de TDAH na vida adulta? Como a avaliação neuropsicológica investiga atenção e organização, o que levar e como ela ajuda o médico. Presencial na Vila Madalena.",
+        lead: "Para adultos que há anos lutam com prazos, foco e organização e querem investigar, com o médico, se é TDAH.",
+        whatIs: [
+            "O TDAH começa na infância, mas muitas pessoas só procuram uma avaliação na vida adulta. Às vezes a escola compensava com estrutura, a família organizava a rotina ou a inteligência cobria a distração. Quando chegam a faculdade, o trabalho e as contas da casa, a dificuldade aparece.",
+            "No adulto, a agitação costuma ficar menos visível e virar inquietação interna. O que pesa mais é a desatenção: perder prazos, deixar tarefas pela metade, esquecer combinados. Para pensar em TDAH, esse padrão precisa vir desde a infância e trazer prejuízo em mais de uma área da vida.",
+        ],
+        whatIsRefs: [1, 2],
+        whatIsLink: { href: "/avaliacao-neuropsicologica/tdah", text: "Veja também a página sobre TDAH em todas as idades" },
+        signs: [
+            "Deixa tarefas importantes para a última hora, mesmo sabendo do prazo há semanas.",
+            "Perde o fio de reuniões, leituras longas ou conversas.",
+            "Esquece compromissos, contas e onde deixou as coisas.",
+            "Começa muitos projetos e termina poucos.",
+            "Sente que rende abaixo do que poderia, apesar do esforço.",
+            "Lembra de recados da escola sobre distração ou conversa em sala desde cedo.",
+        ],
+        investigatesIntro: "Ansiedade, depressão, problemas de sono e excesso de demandas também atrapalham a atenção. Por isso a entrevista olha para a história desde a infância e para a rotina atual, e pode incluir o relato de um familiar.",
+        investigates: [
+            { fn: "Atenção sustentada", text: "Por quanto tempo mantém o foco em tarefas longas e repetitivas." },
+            { fn: "Controle inibitório", text: "Se consegue segurar uma resposta automática e esperar o momento certo." },
+            { fn: "Memória operacional", text: "Quanta informação mantém em mente enquanto faz outra coisa." },
+            { fn: "Planejamento e organização", text: "Como divide uma tarefa em etapas e administra o tempo." },
+            { fn: "Velocidade de processamento", text: "Quanto tempo leva para fazer tarefas simples com precisão." },
+        ],
+        investigatesRefs: [3],
+        helps: [
+            "Ajuda o médico a diferenciar o TDAH de ansiedade, depressão e problemas de sono, que também atrapalham a atenção e podem aparecer junto.",
+            "Descreve pontos fortes e dificuldades, o que orienta estratégias para o trabalho e os estudos.",
+            "O diagnóstico é feito pelo psiquiatra ou pelo neurologista. O laudo é uma das fontes de informação dessa decisão.",
+        ],
+        helpsRefs: [2],
+        faq: [
+            {
+                question: "Nunca fui diagnosticado na infância. Ainda faz sentido investigar?",
+                answer: "Sim. Muitos adultos procuram a avaliação pela primeira vez depois dos 30 ou 40 anos. A entrevista resgata a história escolar, e boletins antigos ou o relato de um familiar ajudam bastante.",
+            },
+            {
+                question: "Questionários on-line de TDAH bastam?",
+                answer: "Não. Questionários de rastreio ajudam a decidir se vale procurar o médico, mas não fecham um diagnóstico. A avaliação combina entrevista, testes padronizados e a sua história.",
+            },
+            {
+                question: "Preciso de pedido médico?",
+                answer: "Sim. A avaliação é feita com pedido médico, do psiquiatra, do neurologista ou de outro médico que acompanha você. Se ainda não tem, veja abaixo como conseguir.",
+            },
+        ],
+        references: [
+            DSM5TR,
+            {
+                text: "Faraone SV et al. The World Federation of ADHD International Consensus Statement: 208 evidence-based conclusions about the disorder. Neurosci Biobehav Rev. 2021;128:789-818.",
+                doi: "10.1016/j.neubiorev.2021.01.022",
+            },
+            {
+                text: "Willcutt EG et al. Validity of the executive function theory of attention-deficit/hyperactivity disorder: a meta-analytic review. Biol Psychiatry. 2005;57(11):1336-46.",
+                doi: "10.1016/j.biopsych.2005.02.006",
+            },
+        ],
+    },
+    {
+        slug: "autismo-adulto",
+        group: 0,
+        tags: ["Adultos"],
+        theme: "teal",
+        card: { title: "Autismo em adultos", description: "Uma vida inteira de esforço para se encaixar e a dúvida sobre um diagnóstico tardio." },
+        h1: "autismo em adultos",
+        conditionName: "Transtorno do espectro autista (TEA) em adultos",
+        metaTitle: "Avaliação neuropsicológica para autismo em adultos | SP",
+        metaDescription: "Diagnóstico tardio de autismo: como a avaliação neuropsicológica investiga comunicação social, flexibilidade e camuflagem em adultos. Presencial na Vila Madalena (SP).",
+        lead: "Para adultos que sempre se esforçaram mais que os outros para conviver e querem investigar, com o médico, se é autismo.",
+        whatIs: [
+            "Muitos adultos autistas não foram identificados na infância. Quem tem boa linguagem e aprendeu a observar e imitar os outros pode passar despercebido por anos. Esse esforço de esconder os sinais é chamado de camuflagem e costuma cobrar um preço em cansaço e ansiedade.",
+            "O diagnóstico na vida adulta segue os mesmos critérios do DSM-5-TR: diferenças na comunicação e na interação social, e comportamentos ou interesses repetitivos ou restritos, presentes desde cedo. A diferença é que a história da infância precisa ser reconstruída com cuidado.",
+        ],
+        whatIsRefs: [1, 2, 3],
+        whatIsLink: { href: "/avaliacao-neuropsicologica/autismo-tea", text: "Veja também a página sobre autismo em todas as idades" },
+        signs: [
+            "Sente grande cansaço depois de eventos sociais, mesmo os que foram bons.",
+            "Ensaia conversas antes e repassa o que disse depois.",
+            "Copia jeitos de falar e de se comportar de outras pessoas para se encaixar.",
+            "Tem interesses muito intensos e focados.",
+            "Se incomoda muito com barulho, luz, texturas ou mudanças de plano.",
+            "Recebeu outros diagnósticos ao longo da vida, como ansiedade ou depressão, sem que eles explicassem tudo.",
+        ],
+        investigatesIntro: "A entrevista resgata a história desde a infância. Quando possível, um familiar que conheceu você criança é convidado a participar de parte dela.",
+        investigates: [
+            { fn: "Cognição social", text: "Como você entende intenções, emoções e pontos de vista dos outros." },
+            { fn: "Uso social da linguagem", text: "Como a fala funciona em conversas, ironias e duplo sentido." },
+            { fn: "Flexibilidade cognitiva", text: "Como lida com mudanças de regra e de plano." },
+            { fn: "Funções executivas", text: "Planejamento e organização em tarefas com várias etapas." },
+            { fn: "Perfil intelectual geral", text: "Pontos fortes e dificuldades no raciocínio verbal e não verbal." },
+        ],
+        investigatesRefs: [2, 4],
+        helps: [
+            "Reúne dados objetivos que o psiquiatra ou o neurologista usam no diagnóstico, feito em equipe.",
+            "Ajuda a entender o que é autismo e o que pode ser ansiedade, depressão ou TDAH, que também podem estar presentes.",
+            "O laudo descreve pontos fortes e dificuldades, o que ajuda a pensar apoios no trabalho, nos estudos e nas relações.",
+        ],
+        helpsRefs: [2, 4],
+        faq: [
+            {
+                question: "Vale a pena investigar autismo depois dos 30 ou 40 anos?",
+                answer: "Para muitas pessoas, sim. Entender o próprio funcionamento pode ajudar a organizar a rotina, a pedir apoios e a rever a própria história. A decisão de investigar é sua, conversada com o médico.",
+            },
+            {
+                question: "Eu me saio bem socialmente. Ainda posso ser autista?",
+                answer: "Pode. Muitas pessoas aprendem a camuflar os sinais e parecem à vontade, mas pagam com muito cansaço. Por isso a avaliação olha para o esforço e a história, não só para o comportamento visível.",
+            },
+            {
+                question: "Não tenho ninguém que me conheceu criança. Dá para avaliar?",
+                answer: "Dá. O relato de um familiar ajuda, mas não é obrigatório. Boletins, fotos, cadernos e as suas próprias lembranças também contam.",
+            },
+        ],
+        references: [
+            DSM5TR,
+            {
+                text: "Lai MC, Baron-Cohen S. Identifying the lost generation of adults with autism spectrum conditions. Lancet Psychiatry. 2015;2(11):1013-27.",
+                doi: "10.1016/S2215-0366(15)00277-1",
+            },
+            {
+                text: "Hull L et al. \"Putting on my best normal\": social camouflaging in adults with autism spectrum conditions. J Autism Dev Disord. 2017;47(8):2519-2534.",
+                doi: "10.1007/s10803-017-3166-5",
+            },
+            {
+                text: "Huang Y, Arnold SR, Foley KR, Trollor JN. Diagnosis of autism in adulthood: a scoping review. Autism. 2020;24(6):1311-27.",
+                doi: "10.1177/1362361320903128",
             },
         ],
     },

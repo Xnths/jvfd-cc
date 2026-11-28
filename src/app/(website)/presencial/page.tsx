@@ -7,6 +7,7 @@ import { SobreJoao } from "@/components/presencial/SobreJoao";
 import { CardsSolucao } from "@/components/presencial/CardsSolucao";
 import { ComoChegar } from "@/components/presencial/ComoChegar";
 import { CTAPresencial } from "@/components/presencial/CTAPresencial";
+import { PertoDeVoce } from "@/components/presencial/PertoDeVoce";
 import { Footer } from "@/components/Footer";
 
 const description =
@@ -31,6 +32,7 @@ export default function PresencialPage() {
       <SobreJoao />
       <CardsSolucao />
       <ComoChegar />
+      <PertoDeVoce />
       <CTAPresencial />
       <Footer />
     </div>

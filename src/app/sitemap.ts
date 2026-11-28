@@ -2,17 +2,21 @@ import type { MetadataRoute } from 'next'
 import { SITE_URL } from '@/content/clinic'
 import { tutoring } from '@/content/tutoring'
 import { conditionPath, conditions } from '@/content/avaliacoes'
+import { REEMBOLSO_PATH, operadoraPath, operadoras } from '@/content/reembolso'
 import { getMedia, getPublishedPosts, getRoutes, getTreatments } from '@/lib/queries'
 
 // Per request, but backed by the tag-invalidated query cache (no DB hit).
 export const dynamic = 'force-dynamic'
 
 // Bump when the avaliação condition pages (src/content/avaliacoes.ts) change meaningfully.
-const CONDITIONS_UPDATED = new Date('2026-11-21')
+const CONDITIONS_UPDATED = new Date('2026-11-28')
 
 // Bump when the hand-written pages (home sections, presencial, aulas,
 // policies) change meaningfully.
-const STATIC_CONTENT_UPDATED = new Date('2026-10-24')
+const STATIC_CONTENT_UPDATED = new Date('2026-11-28')
+
+// Bump when the reimbursement guides (src/content/reembolso.ts) change.
+const REEMBOLSO_UPDATED = new Date('2026-11-28')
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const [posts, treatments, routes] = await Promise.all([
@@ -97,6 +101,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...(hasKind('question') ? [{ url: `${SITE_URL}/perguntas`, lastModified: latest(routes.filter((r) => r.kind === 'question').map((r) => r.updatedAt)), changeFrequency: 'weekly' as const, priority: 0.6 }] : []),
     ]
 
+    const reembolsoEntries: MetadataRoute.Sitemap = [
+        { url: `${SITE_URL}${REEMBOLSO_PATH}`, lastModified: REEMBOLSO_UPDATED, changeFrequency: 'monthly', priority: 0.7 },
+        ...operadoras.map((o) => ({ url: `${SITE_URL}${operadoraPath(o.slug)}`, lastModified: REEMBOLSO_UPDATED, changeFrequency: 'monthly' as const, priority: 0.7 })),
+    ]
+
     const conditionEntries: MetadataRoute.Sitemap = conditions.map((c) => ({
         url: `${SITE_URL}${conditionPath(c.slug)}`,
         lastModified: CONDITIONS_UPDATED,
@@ -104,5 +113,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.8,
     }))
 
-    return [...staticEntries, ...sectionEntries, ...treatmentEntries, ...conditionEntries, ...dynamicEntries, ...blogEntries]
+    return [...staticEntries, ...sectionEntries, ...treatmentEntries, ...conditionEntries, ...reembolsoEntries, ...dynamicEntries, ...blogEntries]
 }

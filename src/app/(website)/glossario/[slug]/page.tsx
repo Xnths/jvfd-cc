@@ -11,6 +11,8 @@ import { getGlossary, getGlossaryTerm } from "@/lib/queries";
 import { buildMetadata, absoluteUrl } from "@/lib/seo";
 import { breadcrumbNode, graph, webPageNode } from "@/lib/jsonld";
 import { SITE_URL } from "@/content/clinic";
+import { KB_META, kbService } from "@/content/kb-seo";
+import { KnowledgeCta } from "@/components/KnowledgeCta";
 
 export const revalidate = 86400;
 
@@ -29,7 +31,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     const { slug } = await params;
     const term = await getGlossaryTerm(slug).catch(() => null);
     if (!term) return { title: "Termo", robots: { index: false } };
-    return buildMetadata({ title: `${term.term}: o que é`, description: term.shortDefinition, path: `/glossario/${term.slug}`, markdown: true });
+    const meta = KB_META[`glossario/${term.slug}`];
+    return buildMetadata({ title: meta?.title ?? `${term.term}: o que é`, description: meta?.description ?? term.shortDefinition, path: `/glossario/${term.slug}`, markdown: true });
 }
 
 export default async function TermPage({ params }: { params: Promise<Params> }) {
@@ -72,6 +75,7 @@ export default async function TermPage({ params }: { params: Promise<Params> }) 
                             <ol className="list-decimal space-y-1 pl-6 text-sm text-slate-600">{sources.map((s, i) => <li key={i} className="[overflow-wrap:anywhere]">{s}</li>)}</ol>
                         </section>
                     )}
+                    <KnowledgeCta service={kbService("glossario", term.slug)} />
                     {term.reviewedBy && (
                         <p className="mt-8 text-sm text-slate-500">
                             Revisado por <Link href={`/sobre/${term.reviewedBy.slug}`} className="text-green-700 hover:underline">{term.reviewedBy.name}</Link>

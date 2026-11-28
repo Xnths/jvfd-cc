@@ -36,7 +36,7 @@ export const revalidate = 86400;
 
 type Params = { condicao: string };
 
-const t = LANDING_THEMES.green;
+const themeOf = (c: Condition) => LANDING_THEMES[c.theme ?? "green"];
 
 export function generateStaticParams(): Params[] {
     return conditions.map((c) => ({ condicao: c.slug }));
@@ -83,6 +83,7 @@ export default async function ConditionPage({ params }: { params: Promise<Params
     const c = getCondition(condicao);
     if (!c) notFound();
 
+    const t = themeOf(c);
     const path = conditionPath(c.slug);
     const k = (field: string) => `avaliacao.${c.slug}.${field}`;
     const cta = await avaliacaoCta();
@@ -99,7 +100,7 @@ export default async function ConditionPage({ params }: { params: Promise<Params
                 data={graph(
                     {
                         ...webPageNode({ path, name: `${SUBPAGE.h1Prefix} ${c.h1}`, description: c.metaDescription, type: "MedicalWebPage" }),
-                        about: { "@type": "MedicalCondition", name: c.conditionName },
+                        ...(c.conditionName ? { about: { "@type": "MedicalCondition", name: c.conditionName } } : {}),
                         author: { "@id": credentialPersonNode()["@id"] },
                     },
                     credentialPersonNode(),
