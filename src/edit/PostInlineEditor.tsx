@@ -54,6 +54,8 @@ export function PostInlineEditor({ postRef }: { postRef: string }) {
     const [ack, setAck] = useState(false);
     const slugTouched = useRef(false);
     const [picker, pick] = useMediaPicker(media);
+    const [coverDrag, setCoverDrag] = useState(false);
+    const [coverUploading, setCoverUploading] = useState(false);
 
     // Drag-and-drop / paste in the body: the file goes to Mídia (alt text is required there) and is inserted in place.
     const uploadImage = useCallback(async (file: File): Promise<MediaRef | null> => {
@@ -257,7 +259,34 @@ export function PostInlineEditor({ postRef }: { postRef: string }) {
                 <InlineText as="p" value={form.excerpt} onChange={(v) => set("excerpt", v)} placeholder="Resumo: aparece na lista de posts e no Google" className="mx-auto max-w-2xl text-xl leading-relaxed text-slate-600" />
             </header>
 
-            <div className="mb-12">
+            <div
+                className={`relative mb-12 rounded-xl ${coverDrag ? "ring-4 ring-green-600 ring-offset-2" : ""}`}
+                onDragOver={(e) => {
+                    if (!Array.from(e.dataTransfer.types).includes("Files")) return;
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = "copy";
+                    setCoverDrag(true);
+                }}
+                onDragLeave={() => setCoverDrag(false)}
+                onDrop={async (e) => {
+                    e.preventDefault();
+                    setCoverDrag(false);
+                    const file = Array.from(e.dataTransfer.files).find((f) => f.type.startsWith("image/"));
+                    if (!file) return toast.error("Solte um arquivo de imagem (JPEG, PNG, WebP, GIF ou AVIF).");
+                    setCoverUploading(true);
+                    try {
+                        const m = await uploadImage(file);
+                        if (m) set("imageId", m.id);
+                    } finally {
+                        setCoverUploading(false);
+                    }
+                }}
+            >
+                {(coverDrag || coverUploading) && (
+                    <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-xl bg-green-50/80 text-sm font-semibold text-green-800">
+                        {coverUploading ? "Enviando capa para a Mídia…" : "Solte para usar como imagem de capa"}
+                    </div>
+                )}
                 {cover ? (
                     <div className="group relative">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -274,6 +303,7 @@ export function PostInlineEditor({ postRef }: { postRef: string }) {
                         className="edit-box flex w-full items-center justify-center gap-2 rounded-xl py-10 text-slate-500 hover:text-slate-700"
                     >
                         <ImageIcon className="h-5 w-5" /> Adicionar imagem de capa
+                        <span className="text-sm text-slate-400">(clique para escolher na Mídia ou arraste uma imagem aqui)</span>
                     </button>
                 )}
             </div>
