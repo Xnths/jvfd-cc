@@ -8,6 +8,7 @@ import {
     $getSelection,
     $insertNodes,
     $isRangeSelection,
+    $setSelection,
     CAN_REDO_COMMAND,
     CAN_UNDO_COMMAND,
     COMMAND_PRIORITY_LOW,
@@ -29,7 +30,7 @@ import { LinkPlugin } from '@lexical/react/LexicalLinkPlugin'
 import { LexicalErrorBoundary } from '@lexical/react/LexicalErrorBoundary'
 import { HorizontalRuleNode, INSERT_HORIZONTAL_RULE_COMMAND } from '@lexical/react/LexicalHorizontalRuleNode'
 import { HorizontalRulePlugin } from '@lexical/react/LexicalHorizontalRulePlugin'
-import { $createHeadingNode, $createQuoteNode, $isHeadingNode, HeadingNode, QuoteNode } from '@lexical/rich-text'
+import { $createHeadingNode, $createQuoteNode, $isHeadingNode, DRAG_DROP_PASTE, HeadingNode, QuoteNode } from '@lexical/rich-text'
 import { $isListNode, INSERT_ORDERED_LIST_COMMAND, INSERT_UNORDERED_LIST_COMMAND, ListItemNode, ListNode, REMOVE_LIST_COMMAND } from '@lexical/list'
 import { $isLinkNode, AutoLinkNode, LinkNode, TOGGLE_LINK_COMMAND } from '@lexical/link'
 import { $setBlocksType } from '@lexical/selection'
@@ -179,6 +180,80 @@ const publicTheme = {
     text: { bold: 'font-bold', italic: 'italic', underline: 'underline' },
 }
 
+const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif']
+
+/**
+ * Images dropped or pasted into the editor: each one is uploaded to the media library (`onUpload`) and inserted where
+ * it was dropped. Lexical moves the selection to the drop point before it dispatches DRAG_DROP_PASTE.
+ */
+function ImageDropPlugin({ onUpload }: { onUpload: (file: File) => Promise<MediaRef | null> }) {
+    const [editor] = useLexicalComposerContext()
+    const [dragging, setDragging] = useState(false)
+    const [uploading, setUploading] = useState(0)
+
+    useEffect(
+        () =>
+            editor.registerCommand(
+                DRAG_DROP_PASTE,
+                (files) => {
+                    const images = files.filter((f) => IMAGE_TYPES.includes(f.type))
+                    if (!images.length) return false
+                    // Remember the drop point: the uploads finish later, after the selection may have moved.
+                    let anchor: ReturnType<typeof $getSelection> = null
+                    editor.getEditorState().read(() => {
+                        anchor = $getSelection()?.clone() ?? null
+                    })
+                    void (async () => {
+                        for (const file of images) {
+                            setUploading((n) => n + 1)
+                            try {
+                                const m = await onUpload(file)
+                                if (!m) continue
+                                editor.update(() => {
+                                    if (anchor) $setSelection(anchor.clone())
+                                    const node = $createUploadNode(m.id)
+                                    $insertNodes([node])
+                                    // Next image goes after this one.
+                                    anchor = null
+                                })
+                            } finally {
+                                setUploading((n) => n - 1)
+                            }
+                        }
+                    })()
+                    return true
+                },
+                COMMAND_PRIORITY_LOW,
+            ),
+        [editor, onUpload],
+    )
+
+    useEffect(() => {
+        const root = editor.getRootElement()
+        if (!root) return
+        const hasFiles = (e: DragEvent) => Array.from(e.dataTransfer?.types ?? []).includes('Files')
+        const over = (e: DragEvent) => { if (hasFiles(e)) setDragging(true) }
+        const leave = () => setDragging(false)
+        root.addEventListener('dragover', over)
+        root.addEventListener('dragleave', leave)
+        root.addEventListener('drop', leave)
+        return () => {
+            root.removeEventListener('dragover', over)
+            root.removeEventListener('dragleave', leave)
+            root.removeEventListener('drop', leave)
+        }
+    }, [editor])
+
+    if (!dragging && !uploading) return null
+    return (
+        <div className="pointer-events-none absolute inset-0 z-10 flex items-start justify-center rounded-lg border-2 border-dashed border-green-600 bg-green-50/60">
+            <span className="sticky top-24 mt-6 rounded-full bg-green-700 px-4 py-2 text-sm font-semibold text-white shadow">
+                {uploading ? `Enviando ${uploading} imagem(ns) para a Mídia…` : 'Solte a imagem para enviar à Mídia e inserir aqui'}
+            </span>
+        </div>
+    )
+}
+
 /**
  * Lexical editor for posts and rich-text blocks. It reads and writes the same Lexical JSON the
  * public RichText renderer and the Go API use. `value` is only read on mount (use `key` to reset).
@@ -188,9 +263,12 @@ export function RichTextEditor({
     media,
     onChange,
     onPickImage,
+    onUploadImage,
     inline = false,
     initialHtml,
 }: {
+    /** Enables drag-and-drop / paste of image files: uploads one to the media library and returns it. */
+    onUploadImage?: (file: File) => Promise<MediaRef | null>
     inline?: boolean
     /** Starts from HTML (the default copy of a page that has never been edited) instead of a document. */
     initialHtml?: string
@@ -232,6 +310,7 @@ export function RichTextEditor({
                             contentEditable={<ContentEditable aria-label="Conteúdo" className={inline ? 'min-h-[16rem] outline-none' : 'min-h-[24rem] px-5 py-4 text-base leading-relaxed outline-none'} />}
                             ErrorBoundary={LexicalErrorBoundary}
                         />
+                        {onUploadImage && <ImageDropPlugin onUpload={onUploadImage} />}
                     </div>
                     <HistoryPlugin />
                     <ListPlugin />

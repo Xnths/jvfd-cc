@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { RichTextEditor, type LexicalDoc } from "@/editor/RichTextEditor";
 import type { MediaRef } from "@/editor/UploadNode";
-import { ApiError, api, errorMessage } from "@/admin/lib/adminFetch";
+import { ApiError, api, errorMessage, upload } from "@/admin/lib/adminFetch";
 import { useMediaPicker } from "@/admin/components/MediaPicker";
 import { slugify } from "@/admin/lib/slugify";
 import { InlineText } from "./InlineText";
@@ -54,6 +54,29 @@ export function PostInlineEditor({ postRef }: { postRef: string }) {
     const [ack, setAck] = useState(false);
     const slugTouched = useRef(false);
     const [picker, pick] = useMediaPicker(media);
+
+    // Drag-and-drop / paste in the body: the file goes to Mídia (alt text is required there) and is inserted in place.
+    const uploadImage = useCallback(async (file: File): Promise<MediaRef | null> => {
+        const suggested = file.name.replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ").trim();
+        const alt = window.prompt(`Descreva a imagem "${file.name}" (texto alternativo, obrigatório):`, suggested)?.trim();
+        if (!alt) {
+            toast.error("Imagem não enviada: o texto alternativo é obrigatório.");
+            return null;
+        }
+        const form = new FormData();
+        form.set("file", file);
+        form.set("alt", alt);
+        try {
+            const m = await upload<{ id: string; filename: string; url: string }>("/media", form);
+            const item: MediaItem = { id: m.id, filename: m.filename, url: m.url, alt };
+            setMedia((prev) => [item, ...prev]);
+            toast.success("Imagem enviada para a Mídia");
+            return item;
+        } catch (e) {
+            toast.error(errorMessage(e));
+            return null;
+        }
+    }, []);
 
     const load = useCallback(async () => {
         try {
@@ -266,6 +289,7 @@ export function PostInlineEditor({ postRef }: { postRef: string }) {
                         setDirty(true);
                     }}
                     onPickImage={pick}
+                    onUploadImage={uploadImage}
                 />
             </div>
             {picker}

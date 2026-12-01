@@ -32,7 +32,7 @@ export function useMediaPicker(media: MediaRef[]) {
             <DialogContent className="max-w-3xl">
                 <DialogHeader>
                     <DialogTitle>Escolher imagem</DialogTitle>
-                    <DialogDescription>Envie novas imagens na área Mídia.</DialogDescription>
+                    <DialogDescription>Envie novas imagens na área Mídia, ou arraste uma imagem direto para o texto do post.</DialogDescription>
                 </DialogHeader>
                 {media.length === 0 ? (
                     <p className="p-6 text-center text-sm text-muted-foreground">Nenhuma imagem enviada ainda.</p>
