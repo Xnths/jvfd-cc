@@ -2,6 +2,7 @@ import Link from "next/link";
 import { WhatsappCtaButton } from "@/components/WhatsappCta";
 import { Editable } from "@/edit/Editable";
 import type { KbService } from "@/content/kb-seo";
+import { DUVIDAS_PATH } from "@/content/avaliacao-duvidas";
 import { LANDING_THEMES, type LandingTheme } from "@/lib/service-themes";
 
 const THEME: Record<KbService["key"], LandingTheme> = { avaliacao: "green", psicoterapia: "teal", lgbtqia: "violet", plantao: "green" };
@@ -30,6 +31,12 @@ export function KnowledgeCta({ service }: { service: KbService }) {
                 ) : null}
                 .
             </p>
+            {service.key === "avaliacao" && (
+                <p className="mb-4 text-base text-slate-700">
+                    Recebeu um encaminhamento ou tem receio do resultado? Veja as{" "}
+                    <Link href={DUVIDAS_PATH} className="font-semibold text-green-800 underline">dúvidas antes da avaliação</Link>.
+                </p>
+            )}
             <ul className="mb-6 flex flex-wrap gap-2 text-sm text-slate-700">
                 {service.facts.map((f) => (
                     <li key={f} className="flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 border border-slate-200">

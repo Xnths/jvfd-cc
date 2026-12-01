@@ -42,10 +42,13 @@ export type Condition = {
     crisisLine?: string;
     faq: { question: string; answer: string }[];
     references: ConditionReference[];
+    /** Illustration shown at the top of "O que é" (copies in public/avaliacao/). */
+    image?: LandingImage;
 };
 
 import { AVALIACAO_PATH } from "./avaliacao-cta";
 import type { LandingTheme } from "@/lib/service-themes";
+import type { LandingImage } from "./service-landings";
 export { AVALIACAO_PATH, AVALIACAO_WHATSAPP_MESSAGE, AVALIACAO_ANALYTICS_KEY } from "./avaliacao-cta";
 
 const DSM5TR: ConditionReference = {
@@ -377,6 +380,7 @@ export const conditions: Condition[] = [
             },
             DONDERS,
         ],
+        image: { src: "/avaliacao/memoria.jpg", alt: "Ilustração de uma pessoa sentada em silêncio perto de uma janela, com luz natural entrando no ambiente", width: 1408, height: 768, caption: "Ilustração: memória e atenção no envelhecimento." },
     },
     {
         slug: "saude-mental",
@@ -573,6 +577,7 @@ export const conditions: Condition[] = [
                 doi: "10.1016/S0140-6736(12)60198-6",
             },
         ],
+        image: { src: "/avaliacao/infantil.jpg", alt: "Ilustração de uma criança cobrindo os ouvidos em um corredor de supermercado, com um adulto agachado ao lado dela", width: 1376, height: 768, caption: "Ilustração: quando o dia a dia pesa mais para a criança." },
     },
     {
         slug: "tdah-adulto",
@@ -639,6 +644,7 @@ export const conditions: Condition[] = [
                 doi: "10.1016/j.biopsych.2005.02.006",
             },
         ],
+        image: { src: "/avaliacao/tdah-adulto.jpg", alt: "Ilustração de um relógio cercado por ícones de celular, videogame, televisão e cama, representando a procrastinação", width: 1600, height: 873, caption: "Ilustração: distrações e adiamentos no dia a dia." },
     },
     {
         slug: "autismo-adulto",
@@ -709,6 +715,7 @@ export const conditions: Condition[] = [
                 doi: "10.1177/1362361320903128",
             },
         ],
+        image: { src: "/avaliacao/autismo-adulto.jpg", alt: "Ilustração de um homem afastado enquanto os colegas conversam em uma festa da empresa", width: 1408, height: 768, caption: "Ilustração: sentir-se à parte em situações sociais." },
     },
 ];
 

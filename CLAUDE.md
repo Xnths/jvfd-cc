@@ -31,6 +31,7 @@ Landing page and blog for João Vitor Fernandes, psychologist (Vila Madalena, S�
   - **No DASS-21 or ASRS online.** UNSW says not to run the DASS on a public website or show automatic scores. The ASRS translations are licensed for individual clinical use only and forbid electronic versions.
   - PHQ-9/GAD-7 results end with a next-step WhatsApp card (source `tool_result_cta`) whose message never carries the score.
   - New analytics sources: `knowledge_cta`, `reembolso_page`, `tool_result_cta`.
+- **Dúvidas da avaliação (2026-12-01):** `/avaliacao-neuropsicologica/duvidas` (+ `/<slug>`: encaminhamento, teste específico, medo do resultado), static from `src/content/avaliacao-duvidas.ts`, keys `avaliacao.duvidas.<slug>.*`; linked from every condition page (`DuvidasLinks`) and the avaliação KB CTA. "Só um teste" is always answered no: João investigates the complaint with the set of tests needed for a conclusion. Page illustrations are copies of production media in `public/avaliacao/` (rendered by `src/components/Illustration.tsx`; `Condition.image`, `REEMBOLSO_IMAGE`).
 - Public pages beyond the home: `/sobre/<slug>` (profiles), `/glossario`, `/perguntas` (+ inbox in /admin/perguntas), `/ferramentas/{phq-9,gad-7}` (answers never leave the browser). All editable in place; admin SEO screens: /admin/seo, /admin/pesquisa, /admin/pautas, /admin/jobs, /admin/auditoria.
 - Comments need Cloudflare Turnstile keys (`TURNSTILE_SITE_KEY` at build, `TURNSTILE_SECRET` runtime); without them the form shows "temporariamente fechados".
 

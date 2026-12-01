@@ -5,12 +5,14 @@ import { Footer } from "@/components/Footer";
 import { FaqAccordion } from "@/components/AvaliacaoBlocks";
 import { WhatsappCtaButton } from "@/components/WhatsappCta";
 import { Editable } from "@/edit/Editable";
+import { Illustration } from "@/components/Illustration";
 import {
     CONTRACT_CHECKS,
     FROM_JOAO,
     LAW_BLOCK,
     REEMBOLSO_CHECKED,
     REEMBOLSO_FAQ,
+    REEMBOLSO_IMAGE,
     REEMBOLSO_PATH,
     REEMBOLSO_SOURCE,
     REEMBOLSO_WHATSAPP_MESSAGE,
@@ -74,6 +76,7 @@ export function ReembolsoGuide({ o }: { o: Operadora }) {
             <article className="px-4">
                 <div className="container mx-auto max-w-3xl">
                     <section className="py-12 md:py-16">
+                        <Illustration image={REEMBOLSO_IMAGE} k="reembolso.image" className="mb-10" />
                         <H2>Passo a passo</H2>
                         <ol className="relative space-y-6 border-l-2 border-stone-200 pl-6">
                             {o.steps.map((s, i) => (

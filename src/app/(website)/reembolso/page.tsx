@@ -4,7 +4,8 @@ import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { WhatsappCtaButton } from "@/components/WhatsappCta";
 import { Editable } from "@/edit/Editable";
-import { CONTRACT_CHECKS, GENERIC_STEPS, REEMBOLSO_PATH, REEMBOLSO_SOURCE, REEMBOLSO_WHATSAPP_MESSAGE, operadoraPath, operadoras } from "@/content/reembolso";
+import { Illustration } from "@/components/Illustration";
+import { CONTRACT_CHECKS, GENERIC_STEPS, REEMBOLSO_IMAGE, REEMBOLSO_PATH, REEMBOLSO_SOURCE, REEMBOLSO_WHATSAPP_MESSAGE, operadoraPath, operadoras } from "@/content/reembolso";
 import { breadcrumbNode, graph, webPageNode } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/seo";
 import { LANDING_THEMES } from "@/lib/service-themes";
@@ -12,7 +13,7 @@ import { LANDING_THEMES } from "@/lib/service-themes";
 const t = LANDING_THEMES.stone;
 const DESCRIPTION = "Guias para pedir reembolso de psicoterapia e de avaliação neuropsicológica no plano de saúde: Bradesco Saúde, SulAmérica, Amil e Porto Saúde. Atendimento particular com recibo.";
 
-export const metadata: Metadata = buildMetadata({ absoluteTitle: "Reembolso de psicólogo no plano de saúde: guias por operadora", description: DESCRIPTION, path: REEMBOLSO_PATH });
+export const metadata: Metadata = buildMetadata({ absoluteTitle: "Reembolso de psicólogo no plano de saúde: guias por operadora", description: DESCRIPTION, path: REEMBOLSO_PATH, image: { url: REEMBOLSO_IMAGE.src, width: REEMBOLSO_IMAGE.width, height: REEMBOLSO_IMAGE.height, alt: REEMBOLSO_IMAGE.alt } });
 
 export default function Page() {
     return (
@@ -29,6 +30,7 @@ export default function Page() {
                 </div>
             </section>
             <div className="container mx-auto max-w-3xl px-4 py-12 md:py-16">
+                <Illustration image={REEMBOLSO_IMAGE} k="reembolso.image" className="mb-12" />
                 <h2 className="font-serif text-2xl md:text-3xl font-semibold text-slate-900 mb-5">Escolha a operadora</h2>
                 <ul className="grid gap-4 sm:grid-cols-2 mb-14">
                     {operadoras.map((o) => (

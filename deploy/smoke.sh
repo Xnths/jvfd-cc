@@ -18,6 +18,8 @@ check "avaliação condition"  /avaliacao-neuropsicologica/tdah 200
 check "avaliação audience"   /avaliacao-neuropsicologica/tdah-adulto 200
 check "reembolso guide"      /reembolso/bradesco-saude      200
 check "reembolso twin"       /reembolso/bradesco-saude.md   200
+check "avaliação dúvida"     /avaliacao-neuropsicologica/duvidas/medico-pediu-um-teste-especifico 200
+check "dúvida twin"          /avaliacao-neuropsicologica/duvidas/tenho-medo-do-resultado.md 200
 check "merged question"      /perguntas/o-que-e-avaliacao-neuropsicologica 308
 check "unknown condition"    /avaliacao-neuropsicologica/xyz 404
 check "glossary"             /glossario                     200

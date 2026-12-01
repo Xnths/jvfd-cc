@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { Editable } from "@/edit/Editable";
+import { Illustration } from "@/components/Illustration";
+
+const IMAGE = { src: "/servicos/sessao-terapia.jpg", alt: "Ilustração de uma sessão de psicoterapia em um consultório", width: 1408, height: 768, caption: "Ilustração: atendimento presencial no consultório." };
 
 // Local intent ("psicólogo perto de mim", "terapia de casal Vila Madalena/Pinheiros"): only places the office really
 // serves. Facts come from clinic.ts (address, Linha 2-Verde station 4 min away). Never list a neighborhood João does
@@ -26,6 +29,7 @@ export function PertoDeVoce() {
                         <li key={a} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700">{a}</li>
                     ))}
                 </ul>
+                <Illustration image={IMAGE} k="presencial.near.image" className="mb-8 max-w-2xl" />
                 <h3 className="font-semibold text-slate-900 mb-3">Atendimentos presenciais no consultório</h3>
                 <ul className="grid gap-3 sm:grid-cols-2">
                     {SERVICES.map((s) => (

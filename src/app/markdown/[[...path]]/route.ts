@@ -12,6 +12,7 @@ import {
 } from '@/lib/queries'
 import { getCondition } from '@/content/avaliacoes'
 import { getOperadora } from '@/content/reembolso'
+import { getDuvida } from '@/content/avaliacao-duvidas'
 import {
     blogIndexMarkdown,
     conditionMarkdown,
@@ -24,6 +25,8 @@ import {
     profilesIndexMarkdown,
     reembolsoIndexMarkdown,
     reembolsoMarkdown,
+    duvidaMarkdown,
+    duvidasIndexMarkdown,
     questionMarkdown,
     questionsIndexMarkdown,
     treatmentMarkdown,
@@ -63,6 +66,11 @@ export async function GET(_req: Request, { params }: { params: Promise<{ path?: 
     } else if (path[0] === 'reembolso' && path.length === 2) {
         const o = getOperadora(path[1])
         if (o) body = reembolsoMarkdown(o)
+    } else if (key === 'avaliacao-neuropsicologica/duvidas') {
+        body = duvidasIndexMarkdown()
+    } else if (path[0] === 'avaliacao-neuropsicologica' && path[1] === 'duvidas' && path.length === 3) {
+        const d = getDuvida(path[2])
+        if (d) body = duvidaMarkdown(d)
     } else if (path[0] === 'avaliacao-neuropsicologica' && path.length === 2) {
         const condition = getCondition(path[1])
         if (condition) body = conditionMarkdown(condition)

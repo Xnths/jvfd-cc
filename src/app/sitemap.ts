@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { SITE_URL } from '@/content/clinic'
 import { tutoring } from '@/content/tutoring'
 import { conditionPath, conditions } from '@/content/avaliacoes'
+import { DUVIDAS_PATH, duvidaPath, duvidas } from '@/content/avaliacao-duvidas'
 import { REEMBOLSO_PATH, operadoraPath, operadoras } from '@/content/reembolso'
 import { getMedia, getPublishedPosts, getRoutes, getTreatments } from '@/lib/queries'
 
@@ -9,14 +10,14 @@ import { getMedia, getPublishedPosts, getRoutes, getTreatments } from '@/lib/que
 export const dynamic = 'force-dynamic'
 
 // Bump when the avaliação condition pages (src/content/avaliacoes.ts) change meaningfully.
-const CONDITIONS_UPDATED = new Date('2026-11-28')
+const CONDITIONS_UPDATED = new Date('2026-12-01')
 
 // Bump when the hand-written pages (home sections, presencial, aulas,
 // policies) change meaningfully.
-const STATIC_CONTENT_UPDATED = new Date('2026-11-28')
+const STATIC_CONTENT_UPDATED = new Date('2026-12-01')
 
 // Bump when the reimbursement guides (src/content/reembolso.ts) change.
-const REEMBOLSO_UPDATED = new Date('2026-11-28')
+const REEMBOLSO_UPDATED = new Date('2026-12-01')
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const [posts, treatments, routes] = await Promise.all([
@@ -113,5 +114,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.8,
     }))
 
-    return [...staticEntries, ...sectionEntries, ...treatmentEntries, ...conditionEntries, ...reembolsoEntries, ...dynamicEntries, ...blogEntries]
+    const duvidaEntries: MetadataRoute.Sitemap = [
+        { url: `${SITE_URL}${DUVIDAS_PATH}`, lastModified: CONDITIONS_UPDATED, changeFrequency: 'monthly', priority: 0.7 },
+        ...duvidas.map((d) => ({ url: `${SITE_URL}${duvidaPath(d.slug)}`, lastModified: CONDITIONS_UPDATED, changeFrequency: 'monthly' as const, priority: 0.8 })),
+    ]
+
+    return [...staticEntries, ...sectionEntries, ...treatmentEntries, ...conditionEntries, ...duvidaEntries, ...reembolsoEntries, ...dynamicEntries, ...blogEntries]
 }

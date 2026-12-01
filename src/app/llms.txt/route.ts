@@ -1,6 +1,7 @@
 import { SITE_URL, contact, person, services } from '@/content/clinic'
 import { tutoring } from '@/content/tutoring'
 import { conditionPath, conditions } from '@/content/avaliacoes'
+import { DUVIDAS_PATH, duvidaPath, duvidas } from '@/content/avaliacao-duvidas'
 import { REEMBOLSO_PATH, operadoraPath, operadoras } from '@/content/reembolso'
 import { getPublishedPosts, getRoutes, getTreatments } from '@/lib/queries'
 import { publicCacheHeaders } from '@/lib/http'
@@ -51,6 +52,11 @@ ${treatmentLinks.join('\n')}
 ## Avaliação neuropsicológica por quadro
 
 ${conditions.map((c) => `- [Avaliação neuropsicológica para ${c.h1}](${SITE_URL}${conditionPath(c.slug)}.md): ${c.card.description}`).join('\n')}
+
+## Dúvidas antes da avaliação neuropsicológica
+
+- [Todas as dúvidas](${SITE_URL}${DUVIDAS_PATH}.md)
+${duvidas.map((d) => `- [${d.h1}](${SITE_URL}${duvidaPath(d.slug)}.md): ${d.answer}`).join('\n')}
 
 ## Reembolso no plano de saúde
 

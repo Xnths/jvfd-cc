@@ -6,13 +6,14 @@ import { CredentialBand } from "@/components/CredentialBand";
 import { Footer } from "@/components/Footer";
 import { WhatsappCtaButton } from "@/components/WhatsappCta";
 import { StickyWhatsappBar } from "@/components/StickyWhatsappBar";
+import { Illustration } from "@/components/Illustration";
+import { DuvidasLinks } from "@/components/avaliacao/DuvidasLinks";
+import { avaliacaoCta } from "@/components/avaliacao/cta";
 import { BringList, FactChips, FaqAccordion, NoReferralBand } from "@/components/AvaliacaoBlocks";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import {
-    AVALIACAO_ANALYTICS_KEY,
     AVALIACAO_PATH,
-    AVALIACAO_WHATSAPP_MESSAGE,
     SUBPAGE,
     conditionPath,
     conditions,
@@ -21,10 +22,8 @@ import {
 } from "@/content/avaliacoes";
 import { resolvedConditionFaq } from "@/content/resolve";
 import { Editable } from "@/edit/Editable";
-import { contentFromApi } from "@/lib/api";
 import { breadcrumbNode, credentialPersonNode, faqNode, graph, webPageNode } from "@/lib/jsonld";
-import { getTreatmentBySlug } from "@/lib/queries";
-import { buildMetadata } from "@/lib/seo";
+import { absoluteUrl, buildMetadata } from "@/lib/seo";
 import { LANDING_THEMES } from "@/lib/service-themes";
 import { getTexts } from "@/lib/texts";
 
@@ -46,15 +45,12 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     const { condicao } = await params;
     const c = getCondition(condicao);
     if (!c) return {};
-    return buildMetadata({ absoluteTitle: c.metaTitle, description: c.metaDescription, path: conditionPath(c.slug) });
-}
-
-async function avaliacaoCta() {
-    const svc = contentFromApi() ? (await getTreatmentBySlug("avaliacao-neuropsicologica").catch(() => null))?.service : undefined;
-    return {
-        message: svc?.whatsappMessage || AVALIACAO_WHATSAPP_MESSAGE,
-        source: svc?.analyticsKey || AVALIACAO_ANALYTICS_KEY,
-    };
+    return buildMetadata({
+        absoluteTitle: c.metaTitle,
+        description: c.metaDescription,
+        path: conditionPath(c.slug),
+        image: c.image ? { url: c.image.src, width: c.image.width, height: c.image.height, alt: c.image.alt } : undefined,
+    });
 }
 
 function E({ k, as, className, multiline, children }: { k: string; as?: React.ElementType; className?: string; multiline?: boolean; children: string }) {
@@ -101,6 +97,7 @@ export default async function ConditionPage({ params }: { params: Promise<Params
                     {
                         ...webPageNode({ path, name: `${SUBPAGE.h1Prefix} ${c.h1}`, description: c.metaDescription, type: "MedicalWebPage" }),
                         ...(c.conditionName ? { about: { "@type": "MedicalCondition", name: c.conditionName } } : {}),
+                        ...(c.image ? { primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl(c.image.src), width: c.image.width, height: c.image.height, caption: c.image.alt } } : {}),
                         author: { "@id": credentialPersonNode()["@id"] },
                     },
                     credentialPersonNode(),
@@ -145,6 +142,7 @@ export default async function ConditionPage({ params }: { params: Promise<Params
                 <div className="container mx-auto max-w-3xl text-lg text-slate-700 leading-relaxed">
                     {/* 3. O que é */}
                     <section className="py-12 md:py-16" id="o-que-e">
+                        {c.image && <Illustration image={c.image} k={k("image")} className="mb-8" />}
                         <H2 k="avaliacao.sub.what_title">{SUBPAGE.whatIsTitle}</H2>
                         {c.whatIs.map((p, i) => (
                             <p key={i} className="mb-4">
@@ -280,6 +278,8 @@ export default async function ConditionPage({ params }: { params: Promise<Params
                     />
                 </div>
             </section>
+
+            <DuvidasLinks />
 
             {/* 10. Final CTA */}
             <section className={`py-12 md:py-14 px-4 ${t.soft}`}>

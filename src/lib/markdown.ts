@@ -15,6 +15,7 @@ import { serviceLandings, faqDisplay } from "@/content/service-landings";
 import { AVALIACAO_PATH, AVALIACAO_WHATSAPP_MESSAGE, SUBPAGE, conditionPath, conditions, type Condition } from "@/content/avaliacoes";
 import { credentials } from "@/content/credentials";
 import { kbService, type KbService } from "@/content/kb-seo";
+import { DUVIDAS_HUB, DUVIDAS_PATH, duvidaPath, duvidas, type Duvida } from "@/content/avaliacao-duvidas";
 import { CONTRACT_CHECKS, FROM_JOAO, GENERIC_STEPS, LAW_BLOCK, REEMBOLSO_CHECKED, REEMBOLSO_FAQ, REEMBOLSO_PATH, REEMBOLSO_WHATSAPP_MESSAGE, operadoraPath, operadoras, type Operadora } from "@/content/reembolso";
 import type { AnsweredQuestion, GlossaryItem, GlossaryTerm, PostDoc, ProfileDoc, TreatmentDoc } from "@/lib/queries";
 import { absoluteUrl } from "@/lib/seo";
@@ -383,4 +384,41 @@ ${REEMBOLSO_FAQ.map((f) => `### ${f.question}\n\n${f.answer}`).join("\n\n")}
 ${sources.map((s, i) => `${i + 1}. ${s.text} ${s.url}`).join("\n")}
 
 WhatsApp: ${whatsappLink(REEMBOLSO_WHATSAPP_MESSAGE)}`;
+}
+
+export function duvidasIndexMarkdown() {
+    return `${header(DUVIDAS_HUB.h1, DUVIDAS_PATH)}
+${DUVIDAS_HUB.lead}
+
+${duvidas.map((d) => `- [${d.h1}](${absoluteUrl(duvidaPath(d.slug))}.md): ${d.card.description}`).join("\n")}
+
+Veja também: [avaliação neuropsicológica](${absoluteUrl(AVALIACAO_PATH)}).
+
+${bookingFooter({ whatsapp: AVALIACAO_WHATSAPP_MESSAGE, presencialOnly: true })}`;
+}
+
+export function duvidaMarkdown(d: Duvida) {
+    const sections = d.sections
+        .map((s) => `## ${s.title}\n\n${s.paragraphs.join("\n\n")}${s.bullets ? `\n\n${s.bullets.map((b) => `- ${b}`).join("\n")}` : ""}`)
+        .join("\n\n");
+    return `${header(d.h1, duvidaPath(d.slug))}
+**Resposta curta:** ${d.answer}
+
+Por ${person.name}, psicólogo (CRP ${person.crp}).
+${d.steps ? `\n## ${d.stepsTitle ?? "Passo a passo"}\n\n${d.steps.map((s, i) => `${i + 1}. **${s.title}.** ${s.text}`).join("\n")}\n` : ""}
+${sections}
+${d.crisisLine ? `\n> ${d.crisisLine}\n` : ""}${d.bring ? `\n## ${SUBPAGE.bring.title}\n\n${SUBPAGE.bring.items.map((x) => `- ${x}`).join("\n")}\n` : ""}
+## ${SUBPAGE.faqTitle}
+
+${d.faq.map((f) => `### ${f.question}\n\n${f.answer}`).join("\n\n")}
+
+## Leia também
+
+${d.related.map((r) => `- [${r.text}](${absoluteUrl(r.href)})`).join("\n")}
+
+## ${SUBPAGE.refsTitle}
+
+${d.references.map((r, i) => `${i + 1}. ${r.text}${r.doi ? ` https://doi.org/${r.doi}` : ""}`).join("\n")}
+
+${bookingFooter({ whatsapp: AVALIACAO_WHATSAPP_MESSAGE, presencialOnly: true })}`;
 }

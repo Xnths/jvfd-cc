@@ -163,3 +163,12 @@ export const operadoras: Operadora[] = [
 
 export const getOperadora = (slug: string) => operadoras.find((o) => o.slug === slug);
 export const operadoraPath = (slug: string) => `${REEMBOLSO_PATH}/${slug}`;
+
+/** Illustration on the hub and on every guide (copy in public/avaliacao/). */
+export const REEMBOLSO_IMAGE = {
+    src: "/avaliacao/reembolso.jpg",
+    alt: "Ilustração de uma pessoa preenchendo um pedido em um notebook",
+    width: 1408,
+    height: 768,
+    caption: "Ilustração: o pedido de reembolso é feito no aplicativo ou no site da operadora.",
+};
